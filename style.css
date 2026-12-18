@@ -3,3 +3,6 @@
 @media(max-width:850px){.stack-section{padding-left:7vw;padding-right:7vw}.stack-heading{margin-left:5%}}
 @media(max-width:600px){.stack-section{padding:78px 7vw 90px}.stack-heading{display:block;margin:60px 0 45px}.stack-heading h2{font-size:clamp(52px,13vw,78px)}.stack-heading>p{margin-top:22px}.stack-logos{display:grid;grid-template-columns:1fr 1fr;gap:32px 15px;padding:30px 5%;min-height:0}.stack-logo,.stack-ai{font-size:8px;gap:9px}.stack-logo svg{width:35px;height:40px}.js-logo svg{width:38px;height:38px}.ai-mark{width:40px;height:40px;font-size:14px}.stack-logo:nth-child(n),.stack-ai{transform:none}}
 @media(prefers-reduced-motion:reduce){.stack-logo,.stack-ai{transform:none}}
+
+/* Preserve the supplied Al-Bayaan screenshot in full colour and without cropping. */
+.work-featured .work-image{background:#f1efe9}.work-featured .work-image img{object-fit:contain;filter:none}.work-featured .work-image:hover img{filter:none}
