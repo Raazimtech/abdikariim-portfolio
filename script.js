@@ -1,56 +1,6 @@
-const menuButton=document.querySelector(".menu-toggle");
-const nav=document.querySelector("#site-nav");
-
-if(menuButton&&nav){
-  const closeMenu=()=>{
-    nav.classList.remove("is-open");
-    menuButton.setAttribute("aria-expanded","false");
-    menuButton.textContent="MENU";
-  };
-  menuButton.addEventListener("click",()=>{
-    const open=menuButton.getAttribute("aria-expanded")!=="true";
-    nav.classList.toggle("is-open",open);
-    menuButton.setAttribute("aria-expanded",String(open));
-    menuButton.textContent=open?"CLOSE":"MENU";
-  });
-  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
-  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
-  window.addEventListener("resize",()=>{if(window.innerWidth>640)closeMenu();});
-}
-
-const filterButtons=[...document.querySelectorAll(".filter-button")];
-const projects=[...document.querySelectorAll(".project[data-category]")];
-const emptyMessage=document.querySelector(".filter-empty");
-
-filterButtons.forEach(button=>{
-  button.addEventListener("click",()=>{
-    const filter=button.dataset.filter;
-    filterButtons.forEach(item=>{
-      const active=item===button;
-      item.classList.toggle("is-active",active);
-      item.setAttribute("aria-pressed",String(active));
-    });
-    let visible=0;
-    projects.forEach(project=>{
-      const show=filter==="all"||project.dataset.category===filter;
-      project.hidden=!show;
-      if(show)visible++;
-    });
-    if(emptyMessage)emptyMessage.hidden=visible!==0;
-  });
-});
-
-const copyButton=document.querySelector(".copy-email");
-const feedback=document.querySelector(".copy-feedback");
-if(copyButton&&feedback){
-  copyButton.addEventListener("click",async()=>{
-    const address=copyButton.dataset.copy;
-    try{
-      await navigator.clipboard.writeText(address);
-      feedback.textContent="Email address copied.";
-      copyButton.textContent="COPIED";
-    }catch{
-      feedback.textContent="Select the email address above to copy it.";
-    }
-  });
-}
+const menuButton=document.querySelector(".menu-toggle"),nav=document.querySelector("#site-nav");
+if(menuButton&&nav){const close=()=>{nav.classList.remove("is-open");menuButton.setAttribute("aria-expanded","false");menuButton.textContent="MENU"};menuButton.addEventListener("click",()=>{const open=menuButton.getAttribute("aria-expanded")!=="true";nav.classList.toggle("is-open",open);menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"CLOSE":"MENU"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});window.addEventListener("resize",()=>{if(innerWidth>640)close()})}
+const filters=[...document.querySelectorAll(".filter-button")],projects=[...document.querySelectorAll(".project[data-category]")],empty=document.querySelector(".filter-empty");
+filters.forEach(button=>button.addEventListener("click",()=>{const value=button.dataset.filter;filters.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active))});let count=0;projects.forEach(project=>{const show=value==="all"||project.dataset.category===value;project.hidden=!show;if(show)count++});if(empty)empty.hidden=count!==0}));
+const copy=document.querySelector(".copy-email"),feedback=document.querySelector(".copy-feedback");if(copy&&feedback)copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(copy.dataset.copy);feedback.textContent="Email address copied.";copy.textContent="COPIED"}catch{feedback.textContent="Copy unavailable. Select the email address above."}});
+const revealItems=document.querySelectorAll(".reveal");if("IntersectionObserver"in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});revealItems.forEach((item,index)=>{if(item.classList.contains("project"))item.style.setProperty("--delay",((index%2)*100)+"ms");observer.observe(item)})}else revealItems.forEach(item=>item.classList.add("is-visible"));
