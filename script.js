@@ -1,1 +1,49 @@
-(()=>{const toggle=document.getElementById("langToggle");let lang="en";toggle.addEventListener("click",()=>{lang=lang==="en"?"so":"en";document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-so]").forEach(el=>el.innerHTML=el.dataset[lang]);toggle.textContent=lang==="en"?"SO":"EN";toggle.setAttribute("aria-label",lang==="en"?"Switch to Somali":"Switch to English")});const items=document.querySelectorAll(".section-index,.intro-grid,.intro-copy,.work-head,.work-item,.work-endnote,.process-title,.process-block,.tool-line,.contact-content");items.forEach(el=>el.classList.add("reveal"));if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -45px 0px"});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add("is-visible"));})();
+(() => {
+  const languageButton = document.getElementById("langToggle");
+  const menuButton = document.getElementById("menuToggle");
+  const mobileNav = document.getElementById("mobileNav");
+  let language = "en";
+
+  if (languageButton) {
+    languageButton.addEventListener("click", () => {
+      language = language === "en" ? "so" : "en";
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-en][data-so]").forEach((element) => {
+        element.innerHTML = element.dataset[language];
+      });
+      languageButton.textContent = language === "en" ? "SO" : "EN";
+      languageButton.setAttribute(
+        "aria-label",
+        language === "en" ? "Switch language to Somali" : "Switch language to English"
+      );
+    });
+  }
+
+  const closeMenu = () => {
+    if (!menuButton || !mobileNav) return;
+    mobileNav.hidden = true;
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "Menu";
+  };
+
+  if (menuButton && mobileNav) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      mobileNav.hidden = isOpen;
+      menuButton.textContent = isOpen ? "Menu" : "Close";
+    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 640) closeMenu();
+    });
+  }
+})();
