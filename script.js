@@ -4,20 +4,24 @@
   const mobileNav = document.getElementById("mobileNav");
   let language = "en";
 
-  if (languageButton) {
-    languageButton.addEventListener("click", () => {
-      language = language === "en" ? "so" : "en";
-      document.documentElement.lang = language;
-      document.querySelectorAll("[data-en][data-so]").forEach((element) => {
-        element.innerHTML = element.dataset[language];
-      });
+  const applyLanguage = (nextLanguage) => {
+    language = nextLanguage;
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-en][data-so]").forEach((element) => {
+      element.innerHTML = element.dataset[language];
+    });
+    if (languageButton) {
       languageButton.textContent = language === "en" ? "SO" : "EN";
       languageButton.setAttribute(
         "aria-label",
         language === "en" ? "Switch language to Somali" : "Switch language to English"
       );
-    });
-  }
+    }
+  };
+
+  languageButton?.addEventListener("click", () => {
+    applyLanguage(language === "en" ? "so" : "en");
+  });
 
   const closeMenu = () => {
     if (!menuButton || !mobileNav) return;
@@ -28,10 +32,10 @@
 
   if (menuButton && mobileNav) {
     menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      mobileNav.hidden = isOpen;
-      menuButton.textContent = isOpen ? "Menu" : "Close";
+      const open = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!open));
+      mobileNav.hidden = open;
+      menuButton.textContent = open ? "Menu" : "Close";
     });
 
     mobileNav.querySelectorAll("a").forEach((link) => {
